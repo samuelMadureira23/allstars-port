@@ -1,0 +1,14 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "PlayStation All-Stars Battle Royale",
+  "wikidata": "Q2523519",
+  "system": "PS3",
+  "type": "recomp",
+  "status": "playable",
+  "targets": ["Windows"],
+  "toolchain": "Ps3recomp",
+  "approach": "Static recompilation of the PS3 EBOOT to native x64, with a native D3D12 renderer and a launcher that builds the port from your own copy of the game.",
+  "original": {"region": "US", "revision": "1.12 update", "serial": "BCUS98472"},
+  "links": ["https://github.com/samuelMadureira23/allstars-port/releases"],
+  "notes": "You need your own copy of the game (BCUS98472) and the official 1.12 update. No game files are distributed."
+}
