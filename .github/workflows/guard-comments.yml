@@ -1,0 +1,59 @@
+name: Guard against malicious comments
+# Deletes issue comments (and hides issue posts) from non-maintainers that contain commands to paste
+# or risky download links. Added after a malware comment on issue #28 (2026-12-08).
+on:
+  issue_comment:
+    types: [created, edited]
+  issues:
+    types: [opened, edited]
+permissions:
+  issues: write
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    if: github.event.sender.type != 'Bot'
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const TRUSTED = ['OWNER', 'MEMBER', 'COLLABORATOR'];
+            const PATTERNS = [
+              [/\biex\b/i, 'iex'],
+              [/\birm\b/i, 'irm'],
+              [/\biwr\b/i, 'iwr'],
+              [/invoke-(expression|webrequest|restmethod)/i, 'Invoke-*'],
+              [/downloadstring|downloadfile|frombase64string/i, 'download/base64'],
+              [/powershell(\.exe)?[^\n]{0,40}\s-(e|ec|enc|encodedcommand)\b/i, 'powershell -enc'],
+              [/\bmshta\b|\bcertutil\b[^\n]*-urlcache|\bbitsadmin\b|\bregsvr32\b|\brundll32\b/i, 'LOLBin'],
+              [/\b(curl|wget)\b[^\n]*\|\s*(sudo\s+)?(ba|z)?sh\b/i, 'curl | sh'],
+              [/start-process[^\n]*http/i, 'Start-Process url'],
+              [/(win\s*\+\s*r|win\s*\+\s*x)[^\n]{0,80}(paste|ctrl\s*\+\s*v)/i, 'paste in Run'],
+              [/https?:\/\/(bit\.ly|tinyurl\.com|t\.co|is\.gd|cutt\.ly|rebrand\.ly|shorturl\.at|rb\.gy)\//i, 'short link'],
+              [/https?:\/\/[^\/\s)\]]+\.(sbs|top|xyz|click|cfd|shop|icu|zip|mov)(?=[\/\s)\]:]|$)/i, 'risky domain'],
+              [/(mediafire|mega\.nz|gofile\.io|anonfiles|pixeldrain|dropbox\.com)[^\s]*\.(exe|zip|rar|7z|msi|bat|ps1|scr)\b/i, 'download host'],
+            ];
+            const check = t => { for (const [re, n] of PATTERNS) if (re.test(t || '')) return n; return null; };
+            const isComment = context.eventName === 'issue_comment';
+            const item = isComment ? context.payload.comment : context.payload.issue;
+            if (TRUSTED.includes(item.author_association)) return;
+            const hit = check(item.body) || (isComment ? null : check(item.title));
+            if (!hit) return;
+            const { owner, repo } = context.repo;
+            const number = context.payload.issue.number;
+            const who = item.user.login;
+            core.warning(`Removed content from ${who} on #${number} (rule: ${hit})`);
+            const note = [
+              `⚠️ A ${isComment ? 'comment' : 'post'} by @${who} was **removed automatically** because it contained a command to paste or a risky download link (rule: ${hit}).`,
+              '',
+              '**Never paste commands from other users into PowerShell/Terminal.** Fixes for this project only come from the maintainer or an official release. If you already ran something, disconnect the PC, reinstall Windows (or run Microsoft Defender Offline) and change your passwords from another device.',
+              '',
+              'If this was a mistake, the maintainer will restore it.',
+            ].join('\n');
+            if (isComment) {
+              await github.rest.issues.deleteComment({ owner, repo, comment_id: item.id });
+            } else {
+              await github.rest.issues.update({ owner, repo, issue_number: number, state: 'closed',
+                body: '_[Content removed automatically: it contained a command or a risky link.]_' });
+              await github.rest.issues.lock({ owner, repo, issue_number: number, lock_reason: 'spam' });
+            }
+            await github.rest.issues.createComment({ owner, repo, issue_number: number, body: note });
