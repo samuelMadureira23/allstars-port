@@ -5,6 +5,9 @@ body:
   - type: markdown
     attributes:
       value: |
+        > [!CAUTION]
+        > **Never paste commands from other users into PowerShell/Terminal.** Fixes only come from the maintainer (`samuelMadureira23`) or in a release. Scam bots post fake "fixes" (like `iex (irm ...)`) that steal your accounts. If you see one, don't run it and report it.
+
         For bug reports, contact `samukambr` on Discord or open an issue here.
         Before opening an issue, check the [common problems guide](https://github.com/samuelMadureira23/allstars-port/blob/master/docs/PROBLEMAS_COMUNS.md).
         Do not attach EBOOT, .psarc, keys, firmware or any game file. Attach only the `user\logs\last_run.log` file, after reviewing it for personal paths.
