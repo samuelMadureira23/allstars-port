@@ -38,7 +38,7 @@ The port is generated on the user's computer from the user's own copy of the gam
 
 ## How to play
 
-1. Download the latest kit from [Releases](https://github.com/samuelMadureira23/allstars-port/releases), extract the zip and open **Open Launcher.exe**. The program is not signed, so Windows SmartScreen may say "Windows protected your PC". Click **More info**, then **Run anyway**.
+1. New install: download the latest **`AllStarsPort_completo_vX.Y.Z.zip`** (Python included) from [Releases](https://github.com/samuelMadureira23/allstars-port/releases); the `AllStarsPort_kit` zip is only the update package the launcher uses. Extract the zip and open **Open Launcher.exe**. The program is not signed, so Windows SmartScreen may say "Windows protected your PC". Click **More info**, then **Run anyway**.
 
    If Python 3 is missing, it offers to install it (official winget package, no administrator needed), then the Launcher opens by itself.
 2. The first time, a **setup wizard** opens, in 3 steps:
