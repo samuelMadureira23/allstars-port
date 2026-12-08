@@ -38,7 +38,7 @@ O port é gerado no computador do usuário a partir da cópia dele do jogo: o di
 
 ## Como jogar
 
-1. Extraia o zip e abra o **Open Launcher.exe**. O programa não é assinado, então o SmartScreen do Windows pode dizer "O Windows protegeu o computador". Clique em **Mais informações** e depois em **Executar assim mesmo**:
+1. Instalação nova: baixe o **`AllStarsPort_completo_vX.Y.Z.zip`** (já traz o Python) em [Releases](https://github.com/samuelMadureira23/allstars-port/releases); o zip `AllStarsPort_kit` é só o pacote de atualização que o launcher usa. Extraia o zip e abra o **Open Launcher.exe**. O programa não é assinado, então o SmartScreen do Windows pode dizer "O Windows protegeu o computador". Clique em **Mais informações** e depois em **Executar assim mesmo**:
 
    ![SmartScreen: Mais informações e depois Executar assim mesmo](docs/img/smartscreen_run_anyway.png)
 
