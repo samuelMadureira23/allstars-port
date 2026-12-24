@@ -4,11 +4,18 @@
   "wikidata": "Q2523519",
   "system": "PS3",
   "type": "recomp",
-  "status": "playable",
+  "project": "All-Stars Port",
+  "status": "released",
   "targets": ["Windows"],
   "toolchain": "Ps3recomp",
-  "approach": "Static recompilation of the PS3 EBOOT to native x64, with a native D3D12 renderer and a launcher that builds the port from your own copy of the game.",
-  "original": {"region": "US", "revision": "1.12 update", "serial": "BCUS98472"},
-  "links": ["https://github.com/samuelMadureira23/allstars-port/releases"],
-  "notes": "You need your own copy of the game (BCUS98472) and the official 1.12 update. No game files are distributed."
+  "approach": "Static recompilation of the PS3 EBOOT to native x64, with native Direct3D 12 and Vulkan renderers and a launcher that builds the port from your own copy of the game.",
+  "original": [
+    {"region": "USA", "revision": "1.12 update", "serial": "BCUS98472"},
+    {"region": "Europe", "revision": "1.12 update", "serial": "BCES01435"},
+    {"region": "USA", "revision": "1.12 update", "serial": "NPUA80316"}
+  ],
+  "links": [
+    {"label": "Releases", "url": "https://github.com/samuelMadureira23/allstars-port/releases"}
+  ],
+  "notes": "Playable from the menus to 4-player battles, with online versus, extra modes and mod support. Public builds, still updated. You need your own copy of the game; the launcher gets the official 1.12 update. No game files are distributed."
 }
