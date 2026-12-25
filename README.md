@@ -1,12 +1,12 @@
 # PlayStation All-Stars Battle Royale: native PC port (Windows)
 
-Native Windows x64 port of PlayStation All-Stars Battle Royale (BCUS98472 / BCES01435 / NPUA80316), built by static recompilation from a fork of [ps3recomp](https://github.com/sp00nznet/ps3recomp). It uses Direct3D 12 and does not rely on an emulator at runtime.
+Native Windows x64 port of PlayStation All-Stars Battle Royale (BCUS98472 / BCES01435 / NPUA80316), built by static recompilation from a fork of [ps3recomp](https://github.com/sp00nznet/ps3recomp). It draws with Direct3D 12 or Vulkan and does not rely on an emulator at runtime.
 
 **Community:** ps3recomp Discord, sp00nznet recomp server (https://discord.gg/CRpzGWZFcu), user `@samukambr`.
 
 ## About the project
 
-The original game was compiled for the PlayStation 3 Cell processor. This project translates the code of the main processor (PPU) and of the synergistic processing units (SPU) to C, compiles that code together with a layer that replaces the console libraries, and forwards the graphics commands to Direct3D 12. The result is a native executable with no instruction-level emulation at runtime.
+The original game was compiled for the PlayStation 3 Cell processor. This project translates the code of the main processor (PPU) and of the synergistic processing units (SPU) to C, compiles that code together with a layer that replaces the console libraries, and forwards the graphics commands to Direct3D 12 or Vulkan. The result is a native executable with no instruction-level emulation at runtime.
 
 The port is generated on the user's computer from the user's own copy of the game: the US or European disc (as a folder or an ISO) or the US digital version with the user's own license. This repository does not contain the EBOOT, generated game code, the port executable, .psarc files, textures, audio, video, firmware, licenses or saves.
 
@@ -14,16 +14,19 @@ The port is generated on the user's computer from the user's own copy of the gam
 
 - Menus, character selection, battles with up to four fighters, stages and effects.
 - **Online**, with the game's own netcode: **VERSUS ONLINE** in the main menu (game 1.12) creates, finds and joins rooms, with no IP typing. Local network and gaming VPN (a virtual LAN app on both PCs). Internet rooms are off in this version and will come back in a later update. The host can close their room at any time (F3 → Online).
-- On the test computer (Ryzen 7 7700 and RTX 5070), two-player battles hold 60 fps with internal resolution up to 3x, FXAA and anisotropic filtering. Four-player battles run close to 50 fps. Performance on more modest computers is still being measured.
+- On the test computer (Ryzen 7 7700 and RTX 5070), battles with two or four players hold 60 fps. You can raise the internal resolution up to 3x and turn on FXAA and anisotropic filtering. A 120 Hz mode is available as an experimental option.
+- **Two renderers**: Direct3D 12 (default) and Vulkan, chosen in the launcher.
+- **Gun Game**, a mode made by this project: you change fighter at each step, until someone finishes the list. It works offline and online, and has its own page in the game menu.
 - **Fast loading** (on by default): fights load in about 4 seconds, and **Skip the intro** reaches PRESS START in about 5 seconds.
 - **The intro movie plays**, with sound (START skips it). It needs the FFmpeg libraries (LGPL), downloaded by the launcher from the release attachment.
 - **Keyboard like a PC game**: arrows/WASD + Enter/Esc in menus, your fight keys in the fight. The keyboard works in menus even with a controller as Player 1. **Mouse in menus** (point and click, including the button hints) is optional: turn it on in F3 → Controls.
-- **Languages**: the game in English, French, Spanish, Brazilian Portuguese and **Russian** (the last two need 1.12; a fighter without a Russian voice speaks English). The launcher and the F3 menu are in English, Portuguese, Spanish and Russian.
+- **Languages**: the game in English, French, Spanish (with an option for the voices from Spain), Brazilian Portuguese and **Russian** (the last two need 1.12; a fighter without a Russian voice speaks English). The launcher and the Mod Manager come in 17 languages.
 - DualShock 4, DualSense, Xbox and generic controllers, including several at the same time, plus the keyboard. Controllers can be plugged in with the game open. Each player's device can be chosen live in **F3 → Controls → Players**, and buttons can be remapped in **F3 → Controls → Remap buttons**.
 - **Button icons follow your device**: keyboard keys, Xbox 360 buttons or PS3 buttons, switching to the last device you used (or fixed to one).
 - Shader preparation as the last step of **Prepare the game**, which reduces hitches. You can **Play anyway** before it ends: it pauses and continues by itself when you close the game.
 - **In-game PC options (F3):** video (window mode, anti-aliasing, sharpening, anisotropic filtering, VSync live; resolution and frame limit on restart), audio, controls and online.
-- **Mods** button in the Launcher: install, enable, disable, reorder and remove mods (mod creation is still in development; no mods are included).
+- **Mods**: the **Mod Manager** in the launcher installs, enables, disables, reorders and removes mods. To make your own, use the [Mod Studio](https://github.com/samuelMadureira23/allstars-modstudio), which the launcher can download for you. No mods are included.
+- **Linux and Steam Deck** (Wine/Proton): experimental, with Vulkan. See the [Steam Deck and Linux guide](https://github.com/samuelMadureira23/allstars-port/releases/latest/download/STEAM_DECK_LINUX.md).
 - Audio reconnects by itself if the output device fails or the Windows default output changes.
 
 ## Requirements
@@ -62,7 +65,7 @@ The detailed guide, for non-technical users, is in [docs/HOW_TO_PLAY_WITH_A_FRIE
 
 ## Status
 
-Work in progress, with regular releases (see [Releases](https://github.com/samuelMadureira23/allstars-port/releases)). The port is developed and tested on version **1.12**, and the launcher brings your game to it by itself. The additional content works for those who own it.
+Playable from the menus to four-player battles, and still updated with regular releases (see [Releases](https://github.com/samuelMadureira23/allstars-port/releases)). The port is developed and tested on version **1.12**, and the launcher brings your game to it by itself. The additional content works for those who own it.
 
 ## Known issues
 
